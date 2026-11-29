@@ -1,0 +1,36 @@
+# wp-fleet inventory example.
+#
+# Authentication is done by your SSH client only (keys, ssh-agent, ~/.ssh/config).
+# wp-fleet refuses inventories that contain password fields.
+
+defaults:
+  user: deploy                 # optional; omit to use User from ~/.ssh/config
+  backup_dir: ~/wp-fleet-backups
+  timeout: 300                 # seconds per remote command
+  tags: [prod]
+
+sites:
+  # A low-traffic site makes a good canary: it is updated first, alone.
+  - name: staging-blog
+    host: staging.example.com
+    path: /var/www/staging-blog
+    url: https://staging.example.com
+    canary: true
+    tags: [staging]
+
+  - name: client-a
+    host: client-a             # an alias defined in ~/.ssh/config works too
+    path: /home/clienta/public_html
+    url: https://client-a.example.com
+    wp_cli: php /home/clienta/bin/wp-cli.phar
+    tags: [prod, client-a]
+
+  - name: shop
+    host: 203.0.113.10
+    port: 2222
+    path: /var/www/shop
+    url: https://shop.example.com
+    health_path: /shop/
+    exclude_plugins: [woocommerce]   # update this one by hand after testing
+    ssh_options: [StrictHostKeyChecking=yes]
+    tags: [prod, shop]

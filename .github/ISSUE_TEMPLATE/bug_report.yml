@@ -1,0 +1,37 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove real hostnames, IPs and any secrets before posting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output (use `-v` for debug logs).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: inventory
+    attributes:
+      label: Minimal inventory
+      render: yaml
+  - type: input
+    id: version
+    attributes:
+      label: wp-fleet version
+      placeholder: "wp-fleet --version"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 15 / Python 3.12 / WP-CLI 2.11 on Ubuntu 24.04"
